@@ -202,6 +202,54 @@ class LocalAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<String> resetPasswordWithRecoveryCode({
+    required String loginId,
+    required String recoveryCode,
+    required String newPassword,
+  }) async {
+    if (newPassword.length < 8) {
+      throw const AuthException(
+        'Le nouveau mot de passe doit contenir au moins 8 caractères.',
+      );
+    }
+    final normalizedLogin = loginId.trim().toLowerCase();
+    final query = _database.select(_database.users)
+      ..where((table) => table.loginId.equals(normalizedLogin));
+    final user = await query.getSingleOrNull();
+    final recoveryHash = user?.recoveryCodeHash;
+    final recoverySalt = user?.recoveryCodeSalt;
+    final validCode =
+        user != null &&
+        recoveryHash != null &&
+        recoverySalt != null &&
+        await _passwordHasher.verify(
+          value: recoveryCode.trim().toUpperCase(),
+          expectedHash: recoveryHash,
+          salt: recoverySalt,
+        );
+    if (!validCode) {
+      throw const AuthException(
+        'Identifiant ou code de récupération incorrect.',
+      );
+    }
+
+    final passwordDigest = await _passwordHasher.hash(newPassword);
+    final newRecoveryCode = _createRecoveryCode();
+    final recoveryDigest = await _passwordHasher.hash(newRecoveryCode);
+    await (_database.update(
+      _database.users,
+    )..where((table) => table.id.equals(user.id))).write(
+      db.UsersCompanion(
+        passwordHash: Value(passwordDigest.hash),
+        passwordSalt: Value(passwordDigest.salt),
+        recoveryCodeHash: Value(recoveryDigest.hash),
+        recoveryCodeSalt: Value(recoveryDigest.salt),
+      ),
+    );
+    return newRecoveryCode;
+  }
+
+  @override
   Future<void> logout() => _database.delete(_database.appSessions).go();
 
   @override
@@ -221,6 +269,30 @@ class LocalAuthRepository implements AuthRepository {
           db.UsersCompanion(
             status: Value(UserStatus.active.name),
             approvedAtUtc: Value(now),
+            approvedByUserId: Value(actor.id),
+          ),
+        );
+    if (affected == 0) {
+      throw const AuthException('Compte introuvable.');
+    }
+  }
+
+  @override
+  Future<void> grantApproverRole(String userId) async {
+    final actor = await _requireCurrentUser();
+    if (!actor.isAdmin) {
+      throw const AuthException(
+        'Seul un administrateur peut désigner un approbateur.',
+      );
+    }
+    final affected =
+        await (_database.update(
+          _database.users,
+        )..where((table) => table.id.equals(userId))).write(
+          db.UsersCompanion(
+            role: Value(UserRole.approver.name),
+            status: Value(UserStatus.active.name),
+            approvedAtUtc: Value(DateTime.now().toUtc()),
             approvedByUserId: Value(actor.id),
           ),
         );

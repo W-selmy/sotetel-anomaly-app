@@ -7,7 +7,7 @@ class AppConfig {
 
   static const String appName = 'Smart Anomaly Manager';
 
-  static const String companyName = 'Ooredoo Tunisia';
+  static const String companyName = 'Projet de stage';
 
   static const String version = '1.0.0';
 

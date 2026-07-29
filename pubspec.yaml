@@ -7,6 +7,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   cupertino_icons: ^1.0.8
 
@@ -17,31 +19,23 @@ dependencies:
   # Database
   drift: ^2.34.2
   drift_flutter: ^0.3.1
+  path: ^1.9.1
   path_provider: ^2.1.6
-
-  # Serialization
-  freezed_annotation:
-  json_annotation:
 
   # Device
   geolocator:
-  permission_handler:
-  device_info_plus:
-  package_info_plus:
-  connectivity_plus:
 
   # Media
   image_picker:
-  file_picker:
+  file_selector:
 
   # Utilities
   cryptography: ^2.9.0
-  intl: ^0.20.3
+  intl: ^0.20.2
   uuid: ^4.6.0
-  logger:
 
   # Export
-  csv:
+  archive: ^4.0.9
   share_plus:
 
 dev_dependencies:
@@ -52,8 +46,6 @@ dev_dependencies:
 
   build_runner: ^2.4.13
  
-  freezed:
-  json_serializable:
   drift_dev: ^2.34.0
 
   flutter_native_splash:

@@ -72,6 +72,18 @@ class AuthController extends AsyncNotifier<AuthSnapshot> {
     state = AsyncData(AuthSnapshot(hasUsers: true, currentUser: user));
   }
 
+  Future<String> resetPasswordWithRecoveryCode({
+    required String loginId,
+    required String recoveryCode,
+    required String newPassword,
+  }) {
+    return _repository.resetPasswordWithRecoveryCode(
+      loginId: loginId,
+      recoveryCode: recoveryCode,
+      newPassword: newPassword,
+    );
+  }
+
   Future<void> logout() async {
     await _repository.logout();
     state = const AsyncData(AuthSnapshot(hasUsers: true, currentUser: null));
@@ -79,6 +91,10 @@ class AuthController extends AsyncNotifier<AuthSnapshot> {
 
   Future<void> approveUser(String userId) {
     return _repository.approveUser(userId);
+  }
+
+  Future<void> grantApproverRole(String userId) {
+    return _repository.grantApproverRole(userId);
   }
 
   Future<void> promoteToAdmin(String userId) {

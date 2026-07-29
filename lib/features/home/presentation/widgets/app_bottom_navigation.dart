@@ -26,8 +26,11 @@ class AppBottomNavigation extends ConsumerWidget {
           selectedIcon: Icon(Icons.warning),
           label: "Anomalies",
         ),
-        NavigationDestination(icon: Icon(Icons.history), label: "History"),
-        NavigationDestination(icon: Icon(Icons.upload_file), label: "Export"),
+        NavigationDestination(
+          icon: Icon(Icons.inventory_2_outlined),
+          selectedIcon: Icon(Icons.inventory_2),
+          label: "Archives",
+        ),
         NavigationDestination(icon: Icon(Icons.settings), label: "Settings"),
       ],
     );

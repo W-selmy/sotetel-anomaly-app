@@ -101,4 +101,74 @@ void main() {
       throwsA(isA<AuthException>()),
     );
   });
+
+  test('recovery code resets password and is rotated', () async {
+    final created = await repository.createFirstAdmin(
+      loginId: 'admin',
+      displayName: 'Responsable',
+      password: 'password-123',
+    );
+
+    final replacementCode = await repository.resetPasswordWithRecoveryCode(
+      loginId: 'ADMIN',
+      recoveryCode: created.recoveryCode.toLowerCase(),
+      newPassword: 'new-password-456',
+    );
+
+    await expectLater(
+      repository.login(loginId: 'admin', password: 'password-123'),
+      throwsA(isA<AuthException>()),
+    );
+    expect(
+      (await repository.login(
+        loginId: 'admin',
+        password: 'new-password-456',
+      )).role,
+      UserRole.admin,
+    );
+    expect(replacementCode, isNot(created.recoveryCode));
+    await expectLater(
+      repository.resetPasswordWithRecoveryCode(
+        loginId: 'admin',
+        recoveryCode: created.recoveryCode,
+        newPassword: 'another-password',
+      ),
+      throwsA(isA<AuthException>()),
+    );
+  });
+
+  test('administrator can delegate account approval', () async {
+    await repository.createFirstAdmin(
+      loginId: 'admin',
+      displayName: 'Responsable',
+      password: 'password-123',
+    );
+    final approver = await repository.registerTechnician(
+      loginId: 'approver',
+      displayName: 'Approbateur',
+      password: 'password-456',
+    );
+    await repository.login(loginId: 'admin', password: 'password-123');
+    await repository.approveUser(approver.user.id);
+    await repository.grantApproverRole(approver.user.id);
+    final pending = await repository.registerTechnician(
+      loginId: 'tech-two',
+      displayName: 'Technicien deux',
+      password: 'password-789',
+    );
+
+    await repository.logout();
+    final delegated = await repository.login(
+      loginId: 'approver',
+      password: 'password-456',
+    );
+    expect(delegated.role, UserRole.approver);
+    await repository.approveUser(pending.user.id);
+
+    final users = await repository.watchUsers().first;
+    expect(
+      users.singleWhere((user) => user.id == pending.user.id).status,
+      UserStatus.active,
+    );
+  });
 }

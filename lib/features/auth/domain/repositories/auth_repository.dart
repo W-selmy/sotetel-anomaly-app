@@ -22,9 +22,17 @@ abstract class AuthRepository {
 
   Future<AppUser> login({required String loginId, required String password});
 
+  Future<String> resetPasswordWithRecoveryCode({
+    required String loginId,
+    required String recoveryCode,
+    required String newPassword,
+  });
+
   Future<void> logout();
 
   Future<void> approveUser(String userId);
+
+  Future<void> grantApproverRole(String userId);
 
   Future<void> promoteToAdmin(String userId);
 }

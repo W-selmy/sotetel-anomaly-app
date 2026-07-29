@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../anomaly/presentation/pages/anomaly_list_page.dart';
+import '../../../anomaly/presentation/pages/create_anomaly_page.dart';
+import '../../../archive/presentation/pages/archive_page.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../../exports/presentation/pages/export_page.dart';
-import '../../../history/presentation/pages/history_page.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 
 import '../providers/navigation_provider.dart';
@@ -21,8 +21,7 @@ class HomeShellPage extends ConsumerWidget {
     final pages = const [
       DashboardPage(),
       AnomalyListPage(),
-      HistoryPage(),
-      ExportPage(),
+      ArchivePage(),
       SettingsPage(),
     ];
 
@@ -63,6 +62,24 @@ class HomeShellPage extends ConsumerWidget {
 
       body: IndexedStack(index: index, children: pages),
 
+      floatingActionButton: index == 1
+          ? FloatingActionButton.extended(
+              onPressed: () async {
+                final created = await Navigator.of(context).push<bool>(
+                  MaterialPageRoute<bool>(
+                    builder: (_) => const CreateAnomalyPage(),
+                  ),
+                );
+                if ((created ?? false) && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Anomalie enregistrée.')),
+                  );
+                }
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Nouvelle anomalie'),
+            )
+          : null,
       bottomNavigationBar: const AppBottomNavigation(),
     );
   }

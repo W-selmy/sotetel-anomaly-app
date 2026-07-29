@@ -1,5 +1,21 @@
 # Smart Anomaly Manager
 
+## État de réalisation au 29 juillet 2026
+
+Le socle décrit dans ce guide est maintenant implémenté dans le dépôt :
+
+- base locale Drift et historique des actions ;
+- comptes, approbation, rôles, Argon2id et récupération de mot de passe ;
+- formulaire d’anomalie, GPS, quatre photos maximum et date automatique ;
+- moteur de recommandation JSON avec criticité et message de repli ;
+- workflow complet, modification contrôlée et archives ;
+- dashboard opérationnel alimenté par les données locales ;
+- sauvegarde/restauration des comptes, anomalies, événements et photos ;
+- interface Material 3 en français.
+
+Validation : `flutter analyze` sans erreur, 15 tests automatisés réussis et
+APK debug Android construit avec succès.
+
 ## Guide de réalisation Android, hors ligne et pas à pas
 
 Version du guide : 29 juillet 2026  

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/repositories/local_auth_repository.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/auth_scaffold.dart';
+import 'recovery_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -111,6 +112,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               ),
             ),
             const SizedBox(height: 12),
+            TextButton(
+              onPressed: _submitting
+                  ? null
+                  : () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const RecoveryPage(),
+                        ),
+                      );
+                    },
+              child: const Text('Mot de passe oublié ?'),
+            ),
             TextButton(
               onPressed: _submitting
                   ? null

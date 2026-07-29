@@ -1,17 +1,61 @@
-# smart_anomaly_manager
+# Smart Anomaly Manager
 
-A new Flutter project.
+Application Flutter Android de ticketage d’anomalies terrain, entièrement
+locale et utilisable hors ligne.
 
-## Getting Started
+## Fonctionnalités
 
-This project is a starting point for a Flutter application.
+- premier compte administrateur, comptes suivants soumis à approbation ;
+- rôles administrateur, approbateur et technicien ;
+- mots de passe et codes de récupération hachés avec Argon2id ;
+- création guidée d’une anomalie avec date/heure automatique ;
+- géolocalisation et jusqu’à quatre photos ;
+- recommandation et criticité déterministes depuis les fichiers JSON locaux ;
+- cycle `Nouvelle → En cours → Résolue → Clôturée → Archivée` ;
+- historique auditable de chaque changement ;
+- dashboard local avec KPI, statuts, catégories et activité récente ;
+- sauvegarde/restauration portable des comptes, anomalies et photos.
 
-A few resources to get you started if this is your first Flutter project:
+Les données d’une installation ne sont pas synchronisées avec un autre
+appareil. Il n’existe ni serveur ni compte cloud.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Lancer le projet
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Prérequis : Flutter compatible avec Dart 3.12 et un SDK Android configuré.
+
+```powershell
+flutter pub get
+flutter test
+flutter run
+```
+
+Construire un APK de démonstration :
+
+```powershell
+flutter build apk --debug
+```
+
+L’APK est généré dans `build/app/outputs/flutter-apk/app-debug.apk`.
+
+## Configuration métier
+
+Les listes et règles locales sont dans `assets/config/` :
+
+- `categories.json`
+- `sites.json`
+- `equipment_types.json`
+- `rules.json`
+- `recommendations.json`
+
+Le schéma et les décisions d’architecture sont détaillés dans
+[`docs/PROJECT_COMPLETION_GUIDE.md`](docs/PROJECT_COMPLETION_GUIDE.md).
+
+## Tests
+
+La suite couvre la base Drift, l’authentification, l’approbation, la
+récupération de mot de passe, le moteur de règles et le workflow des anomalies.
+
+```powershell
+flutter analyze
+flutter test
+```
