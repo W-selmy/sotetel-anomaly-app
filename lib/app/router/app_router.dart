@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 
-import '../../features/dashboard/presentation/pages/dashboard_page.dart';
+import '../../features/home/presentation/pages/home_shell.dart';
 import 'app_routes.dart';
 
 class AppRouter {
@@ -11,7 +11,7 @@ class AppRouter {
     routes: [
       GoRoute(
         path: AppRoutes.dashboard,
-        builder: (context, state) => const DashboardPage(),
+        builder: (context, state) => const HomeShellPage(),
       ),
     ],
   );
