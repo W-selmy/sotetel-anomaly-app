@@ -108,6 +108,12 @@ class _DetailsBody extends ConsumerWidget {
                   label: anomaly.displaySite,
                 ),
                 _InfoRow(
+                  icon: Icons.person_outline,
+                  label:
+                      'Créée par ${anomaly.creatorDisplayName ?? 'Compte utilisateur'} '
+                      '— ID : ${anomaly.creatorLoginId ?? anomaly.createdByUserId}',
+                ),
+                _InfoRow(
                   icon: Icons.category_outlined,
                   label: anomaly.category,
                 ),

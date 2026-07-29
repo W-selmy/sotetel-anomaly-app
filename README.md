@@ -7,14 +7,17 @@ locale et utilisable hors ligne.
 
 - premier compte administrateur, comptes suivants soumis à approbation ;
 - rôles administrateur, approbateur et technicien ;
+- promotion d’un successeur administrateur confirmée en deux étapes ;
 - mots de passe et codes de récupération hachés avec Argon2id ;
 - création guidée d’une anomalie avec date/heure automatique ;
+- nom et identifiant du compte créateur visibles sur chaque anomalie ;
 - géolocalisation et jusqu’à quatre photos ;
 - recommandation et criticité déterministes depuis les fichiers JSON locaux ;
 - cycle `Nouvelle → En cours → Résolue → Clôturée → Archivée` ;
 - historique auditable de chaque changement ;
 - dashboard local avec KPI, statuts, catégories et activité récente ;
-- sauvegarde/restauration portable des comptes, anomalies et photos.
+- sauvegarde/restauration ZIP lisible par Android des comptes, anomalies et
+  photos.
 
 Les données d’une installation ne sont pas synchronisées avec un autre
 appareil. Il n’existe ni serveur ni compte cloud.

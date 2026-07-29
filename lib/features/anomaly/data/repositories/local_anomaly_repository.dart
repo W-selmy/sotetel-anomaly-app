@@ -32,26 +32,55 @@ class LocalAnomalyRepository implements AnomalyRepository {
 
   @override
   Stream<List<Anomaly>> watchActive() {
-    final query = _database.select(_database.anomalies)
-      ..where(
-        (table) =>
-            table.status.equals(AnomalyStatus.archived.databaseValue).not(),
-      )
-      ..orderBy([(table) => OrderingTerm.desc(table.updatedAtUtc)]);
+    final query =
+        _database.select(_database.anomalies).join([
+            leftOuterJoin(
+              _database.users,
+              _database.users.id.equalsExp(_database.anomalies.createdByUserId),
+            ),
+          ])
+          ..where(
+            _database.anomalies.status
+                .equals(AnomalyStatus.archived.databaseValue)
+                .not(),
+          )
+          ..orderBy([OrderingTerm.desc(_database.anomalies.updatedAtUtc)]);
     return query.watch().map(
-      (rows) => rows.map(_toDomain).toList(growable: false),
+      (rows) => rows
+          .map(
+            (result) => _toDomain(
+              result.readTable(_database.anomalies),
+              creator: result.readTableOrNull(_database.users),
+            ),
+          )
+          .toList(growable: false),
     );
   }
 
   @override
   Stream<List<Anomaly>> watchArchived() {
-    final query = _database.select(_database.anomalies)
-      ..where(
-        (table) => table.status.equals(AnomalyStatus.archived.databaseValue),
-      )
-      ..orderBy([(table) => OrderingTerm.desc(table.archivedAtUtc)]);
+    final query =
+        _database.select(_database.anomalies).join([
+            leftOuterJoin(
+              _database.users,
+              _database.users.id.equalsExp(_database.anomalies.createdByUserId),
+            ),
+          ])
+          ..where(
+            _database.anomalies.status.equals(
+              AnomalyStatus.archived.databaseValue,
+            ),
+          )
+          ..orderBy([OrderingTerm.desc(_database.anomalies.archivedAtUtc)]);
     return query.watch().map(
-      (rows) => rows.map(_toDomain).toList(growable: false),
+      (rows) => rows
+          .map(
+            (result) => _toDomain(
+              result.readTable(_database.anomalies),
+              creator: result.readTableOrNull(_database.users),
+            ),
+          )
+          .toList(growable: false),
     );
   }
 
@@ -67,8 +96,12 @@ class LocalAnomalyRepository implements AnomalyRepository {
 
   @override
   Future<Anomaly?> getById(String id) async {
-    final query = _database.select(_database.anomalies)
-      ..where((table) => table.id.equals(id));
+    final query = _database.select(_database.anomalies).join([
+      leftOuterJoin(
+        _database.users,
+        _database.users.id.equalsExp(_database.anomalies.createdByUserId),
+      ),
+    ])..where(_database.anomalies.id.equals(id));
     final row = await query.getSingleOrNull();
     if (row == null) {
       return null;
@@ -79,7 +112,8 @@ class LocalAnomalyRepository implements AnomalyRepository {
       ..orderBy([(table) => OrderingTerm.asc(table.sortOrder)]);
     final photos = await photoQuery.get();
     return _toDomain(
-      row,
+      row.readTable(_database.anomalies),
+      creator: row.readTableOrNull(_database.users),
       photos: photos.map(_photoToDomain).toList(growable: false),
     );
   }
@@ -347,11 +381,17 @@ class LocalAnomalyRepository implements AnomalyRepository {
     );
   }
 
-  Anomaly _toDomain(db.Anomaly row, {List<AnomalyPhoto> photos = const []}) {
+  Anomaly _toDomain(
+    db.Anomaly row, {
+    db.User? creator,
+    List<AnomalyPhoto> photos = const [],
+  }) {
     return Anomaly(
       id: row.id,
       reference: row.reference,
       createdByUserId: row.createdByUserId,
+      creatorLoginId: creator?.loginId,
+      creatorDisplayName: creator?.displayName,
       siteId: row.siteId,
       customSiteName: row.customSiteName,
       equipmentType: row.equipmentType,

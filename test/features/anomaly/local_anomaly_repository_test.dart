@@ -29,9 +29,23 @@ void main() {
     createdAtUtc: _now,
   );
 
-  setUp(() {
+  setUp(() async {
     database = AppDatabase(NativeDatabase.memory());
     repository = LocalAnomalyRepository(database);
+    await database
+        .into(database.users)
+        .insert(
+          UsersCompanion.insert(
+            id: technician.id,
+            loginId: technician.loginId,
+            displayName: technician.displayName,
+            passwordHash: 'test-hash',
+            passwordSalt: 'test-salt',
+            role: technician.role.name,
+            status: technician.status.name,
+            createdAtUtc: technician.createdAtUtc,
+          ),
+        );
   });
 
   tearDown(() async {
@@ -46,6 +60,8 @@ void main() {
 
     expect(active, hasLength(1));
     expect(active.single.reference, 'ANO-20260729-TEST');
+    expect(active.single.creatorLoginId, technician.loginId);
+    expect(active.single.creatorDisplayName, technician.displayName);
     expect(events, hasLength(1));
     expect(events.single.eventType, 'created');
   });

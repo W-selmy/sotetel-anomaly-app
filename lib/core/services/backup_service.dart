@@ -65,6 +65,20 @@ class BackupService {
           _manifestName,
           const JsonEncoder.withIndent('  ').convert(manifest),
         ),
+      )
+      ..addFile(
+        ArchiveFile.string(
+          'LISEZ-MOI.txt',
+          'Sauvegarde Smart Anomaly Manager\n'
+              'Date : ${DateFormat('dd/MM/yyyy HH:mm').format(exportedAt.toLocal())}\n'
+              'Comptes : ${users.length}\n'
+              'Anomalies : ${anomalies.length}\n'
+              'Photos : ${photos.length}\n\n'
+              'Ce fichier ZIP peut être ouvert par le gestionnaire de fichiers '
+              'Android. Pour récupérer les données dans l’application, utilisez '
+              'Paramètres > Restaurer une sauvegarde et sélectionnez ce ZIP.\n'
+              'Ne modifiez pas smart_anomaly_backup.json.',
+        ),
       );
     final documents = await getApplicationDocumentsDirectory();
     for (final photo in photos) {
@@ -84,7 +98,7 @@ class BackupService {
     final outputDirectory = await getTemporaryDirectory();
     final stamp = DateFormat('yyyyMMdd-HHmm').format(exportedAt.toLocal());
     final output = File(
-      path.join(outputDirectory.path, 'smart-anomaly-$stamp.sambackup'),
+      path.join(outputDirectory.path, 'smart-anomaly-$stamp.zip'),
     );
     await output.writeAsBytes(ZipEncoder().encode(archive), flush: true);
     await SharePlus.instance.share(

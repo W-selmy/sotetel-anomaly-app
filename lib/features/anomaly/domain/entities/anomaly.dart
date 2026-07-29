@@ -16,6 +16,8 @@ class Anomaly {
     required this.occurredAtUtc,
     required this.createdAtUtc,
     required this.updatedAtUtc,
+    this.creatorLoginId,
+    this.creatorDisplayName,
     this.customSiteName,
     this.equipmentType,
     this.equipmentCode,
@@ -36,6 +38,8 @@ class Anomaly {
   final String id;
   final String reference;
   final String createdByUserId;
+  final String? creatorLoginId;
+  final String? creatorDisplayName;
   final String siteId;
   final String? customSiteName;
   final String? equipmentType;
@@ -108,6 +112,8 @@ class Anomaly {
       id: id,
       reference: reference,
       createdByUserId: createdByUserId,
+      creatorLoginId: creatorLoginId,
+      creatorDisplayName: creatorDisplayName,
       siteId: siteId ?? this.siteId,
       customSiteName: customSiteName ?? this.customSiteName,
       equipmentType: equipmentType ?? this.equipmentType,

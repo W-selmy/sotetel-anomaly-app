@@ -81,7 +81,7 @@ class SettingsPage extends ConsumerWidget {
                 leading: const Icon(Icons.backup_outlined),
                 title: const Text('Créer une sauvegarde'),
                 subtitle: const Text(
-                  'Comptes, anomalies, historique et photos',
+                  'Fichier ZIP Android : comptes, anomalies et photos',
                 ),
                 trailing: const Icon(Icons.ios_share_outlined),
                 enabled: currentUser?.isAdmin ?? false,
@@ -235,6 +235,94 @@ class _UserTile extends ConsumerWidget {
     }
   }
 
+  Future<void> _confirmAdminPromotion(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.admin_panel_settings_outlined),
+        title: const Text('Étape 1 sur 2 — Choix du successeur'),
+        content: Text(
+          'Vous allez donner tous les droits administrateur à '
+          '${user.displayName} (ID : ${user.loginId}).\n\n'
+          'Ce compte pourra gérer les utilisateurs, les sauvegardes et '
+          'l’archivage des anomalies.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Continuer'),
+          ),
+        ],
+      ),
+    );
+    if (!(accepted ?? false) || !context.mounted) return;
+
+    final confirmationController = TextEditingController();
+    var identifierMatches = false;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          icon: const Icon(Icons.verified_user_outlined),
+          title: const Text('Étape 2 sur 2 — Confirmation'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Pour confirmer, saisissez exactement l’identifiant '
+                '« ${user.loginId} ».',
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: confirmationController,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: 'Identifiant du futur administrateur',
+                  prefixIcon: Icon(Icons.badge_outlined),
+                ),
+                onChanged: (value) {
+                  setDialogState(
+                    () => identifierMatches =
+                        value.trim().toLowerCase() ==
+                        user.loginId.toLowerCase(),
+                  );
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('Annuler'),
+            ),
+            FilledButton(
+              onPressed: identifierMatches
+                  ? () => Navigator.pop(dialogContext, true)
+                  : null,
+              child: const Text('Confirmer le successeur'),
+            ),
+          ],
+        ),
+      ),
+    );
+    confirmationController.dispose();
+    if ((confirmed ?? false) && context.mounted) {
+      await _run(
+        context,
+        () => ref.read(authControllerProvider.notifier).promoteToAdmin(user.id),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isCurrent = user.id == currentUser.id;
@@ -279,12 +367,7 @@ class _UserTile extends ConsumerWidget {
             if (currentUser.isAdmin && !user.isAdmin && !isCurrent)
               IconButton(
                 tooltip: 'Promouvoir administrateur',
-                onPressed: () => _run(
-                  context,
-                  () => ref
-                      .read(authControllerProvider.notifier)
-                      .promoteToAdmin(user.id),
-                ),
+                onPressed: () => _confirmAdminPromotion(context, ref),
                 icon: const Icon(Icons.admin_panel_settings_outlined),
               ),
           ],

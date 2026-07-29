@@ -37,7 +37,7 @@ class AnomalyCard extends StatelessWidget {
             children: [
               Container(
                 width: 4,
-                height: 72,
+                height: 102,
                 decoration: BoxDecoration(
                   color: criticalityColor,
                   borderRadius: BorderRadius.circular(4),
@@ -65,6 +65,22 @@ class AnomalyCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Icon(Icons.person_outline, size: 16),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            '${anomaly.creatorDisplayName ?? 'Compte utilisateur'}'
+                            ' • ID : ${anomaly.creatorLoginId ?? anomaly.createdByUserId}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 8),
                     Row(

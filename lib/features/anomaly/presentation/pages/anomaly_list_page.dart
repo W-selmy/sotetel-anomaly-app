@@ -128,6 +128,8 @@ class _AnomalyListPageState extends ConsumerState<AnomalyListPage> {
         anomaly.reference.toLowerCase().contains(_query) ||
         anomaly.title.toLowerCase().contains(_query) ||
         anomaly.displaySite.toLowerCase().contains(_query) ||
-        anomaly.category.toLowerCase().contains(_query);
+        anomaly.category.toLowerCase().contains(_query) ||
+        (anomaly.creatorDisplayName?.toLowerCase().contains(_query) ?? false) ||
+        (anomaly.creatorLoginId?.toLowerCase().contains(_query) ?? false);
   }
 }
