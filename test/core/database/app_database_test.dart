@@ -16,7 +16,9 @@ void main() {
   test('stores and reads a local user', () async {
     final createdAt = DateTime.utc(2026, 7, 29);
 
-    await database.into(database.users).insert(
+    await database
+        .into(database.users)
+        .insert(
           UsersCompanion.insert(
             id: 'user-1',
             loginId: 'admin',

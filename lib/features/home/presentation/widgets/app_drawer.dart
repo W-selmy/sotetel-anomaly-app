@@ -14,27 +14,12 @@ class AppDrawer extends StatelessWidget {
               style: TextStyle(fontSize: 22),
             ),
           ),
-          ListTile(
-            leading: Icon(Icons.dashboard),
-            title: Text('Dashboard'),
-          ),
-          ListTile(
-            leading: Icon(Icons.warning),
-            title: Text('Anomalies'),
-          ),
-          ListTile(
-            leading: Icon(Icons.history),
-            title: Text('History'),
-          ),
+          ListTile(leading: Icon(Icons.dashboard), title: Text('Dashboard')),
+          ListTile(leading: Icon(Icons.warning), title: Text('Anomalies')),
+          ListTile(leading: Icon(Icons.history), title: Text('History')),
           Divider(),
-          ListTile(
-            leading: Icon(Icons.settings),
-            title: Text('Settings'),
-          ),
-          ListTile(
-            leading: Icon(Icons.info),
-            title: Text('About'),
-          ),
+          ListTile(leading: Icon(Icons.settings), title: Text('Settings')),
+          ListTile(leading: Icon(Icons.info), title: Text('About')),
         ],
       ),
     );

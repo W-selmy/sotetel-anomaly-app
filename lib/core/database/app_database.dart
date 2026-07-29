@@ -10,6 +10,7 @@ class Users extends Table {
   TextColumn get passwordHash => text()();
   TextColumn get passwordSalt => text()();
   TextColumn get recoveryCodeHash => text().nullable()();
+  TextColumn get recoveryCodeSalt => text().nullable()();
   TextColumn get role => text()();
   TextColumn get status => text()();
   DateTimeColumn get createdAtUtc => dateTime()();
@@ -93,23 +94,12 @@ class AnomalyEvents extends Table {
 }
 
 @DriftDatabase(
-  tables: [
-    Users,
-    AppSessions,
-    Anomalies,
-    AnomalyPhotos,
-    AnomalyEvents,
-  ],
+  tables: [Users, AppSessions, Anomalies, AnomalyPhotos, AnomalyEvents],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
-  AppDatabase.defaults()
-      : super(
-          driftDatabase(
-            name: 'smart_anomaly_manager',
-          ),
-        );
+  AppDatabase.defaults() : super(driftDatabase(name: 'smart_anomaly_manager'));
 
   @override
   int get schemaVersion => 1;

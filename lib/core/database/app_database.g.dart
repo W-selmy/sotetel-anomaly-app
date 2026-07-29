@@ -73,6 +73,17 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _recoveryCodeSaltMeta = const VerificationMeta(
+    'recoveryCodeSalt',
+  );
+  @override
+  late final GeneratedColumn<String> recoveryCodeSalt = GeneratedColumn<String>(
+    'recovery_code_salt',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _roleMeta = const VerificationMeta('role');
   @override
   late final GeneratedColumn<String> role = GeneratedColumn<String>(
@@ -145,6 +156,7 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     passwordHash,
     passwordSalt,
     recoveryCodeHash,
+    recoveryCodeSalt,
     role,
     status,
     createdAtUtc,
@@ -216,6 +228,15 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
         recoveryCodeHash.isAcceptableOrUnknown(
           data['recovery_code_hash']!,
           _recoveryCodeHashMeta,
+        ),
+      );
+    }
+    if (data.containsKey('recovery_code_salt')) {
+      context.handle(
+        _recoveryCodeSaltMeta,
+        recoveryCodeSalt.isAcceptableOrUnknown(
+          data['recovery_code_salt']!,
+          _recoveryCodeSaltMeta,
         ),
       );
     }
@@ -306,6 +327,10 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
         DriftSqlType.string,
         data['${effectivePrefix}recovery_code_hash'],
       ),
+      recoveryCodeSalt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recovery_code_salt'],
+      ),
       role: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}role'],
@@ -346,6 +371,7 @@ class User extends DataClass implements Insertable<User> {
   final String passwordHash;
   final String passwordSalt;
   final String? recoveryCodeHash;
+  final String? recoveryCodeSalt;
   final String role;
   final String status;
   final DateTime createdAtUtc;
@@ -359,6 +385,7 @@ class User extends DataClass implements Insertable<User> {
     required this.passwordHash,
     required this.passwordSalt,
     this.recoveryCodeHash,
+    this.recoveryCodeSalt,
     required this.role,
     required this.status,
     required this.createdAtUtc,
@@ -376,6 +403,9 @@ class User extends DataClass implements Insertable<User> {
     map['password_salt'] = Variable<String>(passwordSalt);
     if (!nullToAbsent || recoveryCodeHash != null) {
       map['recovery_code_hash'] = Variable<String>(recoveryCodeHash);
+    }
+    if (!nullToAbsent || recoveryCodeSalt != null) {
+      map['recovery_code_salt'] = Variable<String>(recoveryCodeSalt);
     }
     map['role'] = Variable<String>(role);
     map['status'] = Variable<String>(status);
@@ -402,6 +432,9 @@ class User extends DataClass implements Insertable<User> {
       recoveryCodeHash: recoveryCodeHash == null && nullToAbsent
           ? const Value.absent()
           : Value(recoveryCodeHash),
+      recoveryCodeSalt: recoveryCodeSalt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(recoveryCodeSalt),
       role: Value(role),
       status: Value(status),
       createdAtUtc: Value(createdAtUtc),
@@ -429,6 +462,7 @@ class User extends DataClass implements Insertable<User> {
       passwordHash: serializer.fromJson<String>(json['passwordHash']),
       passwordSalt: serializer.fromJson<String>(json['passwordSalt']),
       recoveryCodeHash: serializer.fromJson<String?>(json['recoveryCodeHash']),
+      recoveryCodeSalt: serializer.fromJson<String?>(json['recoveryCodeSalt']),
       role: serializer.fromJson<String>(json['role']),
       status: serializer.fromJson<String>(json['status']),
       createdAtUtc: serializer.fromJson<DateTime>(json['createdAtUtc']),
@@ -447,6 +481,7 @@ class User extends DataClass implements Insertable<User> {
       'passwordHash': serializer.toJson<String>(passwordHash),
       'passwordSalt': serializer.toJson<String>(passwordSalt),
       'recoveryCodeHash': serializer.toJson<String?>(recoveryCodeHash),
+      'recoveryCodeSalt': serializer.toJson<String?>(recoveryCodeSalt),
       'role': serializer.toJson<String>(role),
       'status': serializer.toJson<String>(status),
       'createdAtUtc': serializer.toJson<DateTime>(createdAtUtc),
@@ -463,6 +498,7 @@ class User extends DataClass implements Insertable<User> {
     String? passwordHash,
     String? passwordSalt,
     Value<String?> recoveryCodeHash = const Value.absent(),
+    Value<String?> recoveryCodeSalt = const Value.absent(),
     String? role,
     String? status,
     DateTime? createdAtUtc,
@@ -478,6 +514,9 @@ class User extends DataClass implements Insertable<User> {
     recoveryCodeHash: recoveryCodeHash.present
         ? recoveryCodeHash.value
         : this.recoveryCodeHash,
+    recoveryCodeSalt: recoveryCodeSalt.present
+        ? recoveryCodeSalt.value
+        : this.recoveryCodeSalt,
     role: role ?? this.role,
     status: status ?? this.status,
     createdAtUtc: createdAtUtc ?? this.createdAtUtc,
@@ -507,6 +546,9 @@ class User extends DataClass implements Insertable<User> {
       recoveryCodeHash: data.recoveryCodeHash.present
           ? data.recoveryCodeHash.value
           : this.recoveryCodeHash,
+      recoveryCodeSalt: data.recoveryCodeSalt.present
+          ? data.recoveryCodeSalt.value
+          : this.recoveryCodeSalt,
       role: data.role.present ? data.role.value : this.role,
       status: data.status.present ? data.status.value : this.status,
       createdAtUtc: data.createdAtUtc.present
@@ -533,6 +575,7 @@ class User extends DataClass implements Insertable<User> {
           ..write('passwordHash: $passwordHash, ')
           ..write('passwordSalt: $passwordSalt, ')
           ..write('recoveryCodeHash: $recoveryCodeHash, ')
+          ..write('recoveryCodeSalt: $recoveryCodeSalt, ')
           ..write('role: $role, ')
           ..write('status: $status, ')
           ..write('createdAtUtc: $createdAtUtc, ')
@@ -551,6 +594,7 @@ class User extends DataClass implements Insertable<User> {
     passwordHash,
     passwordSalt,
     recoveryCodeHash,
+    recoveryCodeSalt,
     role,
     status,
     createdAtUtc,
@@ -568,6 +612,7 @@ class User extends DataClass implements Insertable<User> {
           other.passwordHash == this.passwordHash &&
           other.passwordSalt == this.passwordSalt &&
           other.recoveryCodeHash == this.recoveryCodeHash &&
+          other.recoveryCodeSalt == this.recoveryCodeSalt &&
           other.role == this.role &&
           other.status == this.status &&
           other.createdAtUtc == this.createdAtUtc &&
@@ -583,6 +628,7 @@ class UsersCompanion extends UpdateCompanion<User> {
   final Value<String> passwordHash;
   final Value<String> passwordSalt;
   final Value<String?> recoveryCodeHash;
+  final Value<String?> recoveryCodeSalt;
   final Value<String> role;
   final Value<String> status;
   final Value<DateTime> createdAtUtc;
@@ -597,6 +643,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     this.passwordHash = const Value.absent(),
     this.passwordSalt = const Value.absent(),
     this.recoveryCodeHash = const Value.absent(),
+    this.recoveryCodeSalt = const Value.absent(),
     this.role = const Value.absent(),
     this.status = const Value.absent(),
     this.createdAtUtc = const Value.absent(),
@@ -612,6 +659,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     required String passwordHash,
     required String passwordSalt,
     this.recoveryCodeHash = const Value.absent(),
+    this.recoveryCodeSalt = const Value.absent(),
     required String role,
     required String status,
     required DateTime createdAtUtc,
@@ -634,6 +682,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     Expression<String>? passwordHash,
     Expression<String>? passwordSalt,
     Expression<String>? recoveryCodeHash,
+    Expression<String>? recoveryCodeSalt,
     Expression<String>? role,
     Expression<String>? status,
     Expression<DateTime>? createdAtUtc,
@@ -649,6 +698,7 @@ class UsersCompanion extends UpdateCompanion<User> {
       if (passwordHash != null) 'password_hash': passwordHash,
       if (passwordSalt != null) 'password_salt': passwordSalt,
       if (recoveryCodeHash != null) 'recovery_code_hash': recoveryCodeHash,
+      if (recoveryCodeSalt != null) 'recovery_code_salt': recoveryCodeSalt,
       if (role != null) 'role': role,
       if (status != null) 'status': status,
       if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
@@ -666,6 +716,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     Value<String>? passwordHash,
     Value<String>? passwordSalt,
     Value<String?>? recoveryCodeHash,
+    Value<String?>? recoveryCodeSalt,
     Value<String>? role,
     Value<String>? status,
     Value<DateTime>? createdAtUtc,
@@ -681,6 +732,7 @@ class UsersCompanion extends UpdateCompanion<User> {
       passwordHash: passwordHash ?? this.passwordHash,
       passwordSalt: passwordSalt ?? this.passwordSalt,
       recoveryCodeHash: recoveryCodeHash ?? this.recoveryCodeHash,
+      recoveryCodeSalt: recoveryCodeSalt ?? this.recoveryCodeSalt,
       role: role ?? this.role,
       status: status ?? this.status,
       createdAtUtc: createdAtUtc ?? this.createdAtUtc,
@@ -711,6 +763,9 @@ class UsersCompanion extends UpdateCompanion<User> {
     }
     if (recoveryCodeHash.present) {
       map['recovery_code_hash'] = Variable<String>(recoveryCodeHash.value);
+    }
+    if (recoveryCodeSalt.present) {
+      map['recovery_code_salt'] = Variable<String>(recoveryCodeSalt.value);
     }
     if (role.present) {
       map['role'] = Variable<String>(role.value);
@@ -745,6 +800,7 @@ class UsersCompanion extends UpdateCompanion<User> {
           ..write('passwordHash: $passwordHash, ')
           ..write('passwordSalt: $passwordSalt, ')
           ..write('recoveryCodeHash: $recoveryCodeHash, ')
+          ..write('recoveryCodeSalt: $recoveryCodeSalt, ')
           ..write('role: $role, ')
           ..write('status: $status, ')
           ..write('createdAtUtc: $createdAtUtc, ')
@@ -3709,6 +3765,7 @@ typedef $$UsersTableCreateCompanionBuilder =
       required String passwordHash,
       required String passwordSalt,
       Value<String?> recoveryCodeHash,
+      Value<String?> recoveryCodeSalt,
       required String role,
       required String status,
       required DateTime createdAtUtc,
@@ -3725,6 +3782,7 @@ typedef $$UsersTableUpdateCompanionBuilder =
       Value<String> passwordHash,
       Value<String> passwordSalt,
       Value<String?> recoveryCodeHash,
+      Value<String?> recoveryCodeSalt,
       Value<String> role,
       Value<String> status,
       Value<DateTime> createdAtUtc,
@@ -3769,6 +3827,11 @@ class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
 
   ColumnFilters<String> get recoveryCodeHash => $composableBuilder(
     column: $table.recoveryCodeHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recoveryCodeSalt => $composableBuilder(
+    column: $table.recoveryCodeSalt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3842,6 +3905,11 @@ class $$UsersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get recoveryCodeSalt => $composableBuilder(
+    column: $table.recoveryCodeSalt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get role => $composableBuilder(
     column: $table.role,
     builder: (column) => ColumnOrderings(column),
@@ -3908,6 +3976,11 @@ class $$UsersTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get recoveryCodeSalt => $composableBuilder(
+    column: $table.recoveryCodeSalt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get role =>
       $composableBuilder(column: $table.role, builder: (column) => column);
 
@@ -3969,6 +4042,7 @@ class $$UsersTableTableManager
                 Value<String> passwordHash = const Value.absent(),
                 Value<String> passwordSalt = const Value.absent(),
                 Value<String?> recoveryCodeHash = const Value.absent(),
+                Value<String?> recoveryCodeSalt = const Value.absent(),
                 Value<String> role = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<DateTime> createdAtUtc = const Value.absent(),
@@ -3983,6 +4057,7 @@ class $$UsersTableTableManager
                 passwordHash: passwordHash,
                 passwordSalt: passwordSalt,
                 recoveryCodeHash: recoveryCodeHash,
+                recoveryCodeSalt: recoveryCodeSalt,
                 role: role,
                 status: status,
                 createdAtUtc: createdAtUtc,
@@ -3999,6 +4074,7 @@ class $$UsersTableTableManager
                 required String passwordHash,
                 required String passwordSalt,
                 Value<String?> recoveryCodeHash = const Value.absent(),
+                Value<String?> recoveryCodeSalt = const Value.absent(),
                 required String role,
                 required String status,
                 required DateTime createdAtUtc,
@@ -4013,6 +4089,7 @@ class $$UsersTableTableManager
                 passwordHash: passwordHash,
                 passwordSalt: passwordSalt,
                 recoveryCodeHash: recoveryCodeHash,
+                recoveryCodeSalt: recoveryCodeSalt,
                 role: role,
                 status: status,
                 createdAtUtc: createdAtUtc,

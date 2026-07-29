@@ -29,8 +29,7 @@ class MockAnomalyRepository implements AnomalyRepository {
   Future<void> create(Anomaly anomaly) async => _items.add(anomaly);
 
   @override
-  Future<void> delete(String id) async =>
-      _items.removeWhere((e) => e.id == id);
+  Future<void> delete(String id) async => _items.removeWhere((e) => e.id == id);
 
   @override
   Future<List<Anomaly>> getAll() async => _items;

@@ -5,11 +5,6 @@ class HistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Text(
-        "History",
-        style: TextStyle(fontSize: 32),
-      ),
-    );
+    return const Center(child: Text("History", style: TextStyle(fontSize: 32)));
   }
 }

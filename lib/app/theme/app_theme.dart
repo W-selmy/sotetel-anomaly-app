@@ -9,22 +9,14 @@ class AppTheme {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
 
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-    ),
+    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
 
     scaffoldBackgroundColor: AppColors.background,
 
     textTheme: AppTextTheme.textTheme,
 
-    appBarTheme: const AppBarTheme(
-      centerTitle: true,
-      elevation: 0,
-    ),
+    appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
 
-    cardTheme: const CardThemeData(
-      elevation: 2,
-      margin: EdgeInsets.all(8),
-    ),
+    cardTheme: const CardThemeData(elevation: 2, margin: EdgeInsets.all(8)),
   );
 }

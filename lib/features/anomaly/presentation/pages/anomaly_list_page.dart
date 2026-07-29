@@ -24,8 +24,7 @@ class AnomalyListPage extends ConsumerWidget {
             );
           },
         ),
-        loading: () =>
-            const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, s) => Center(child: Text(e.toString())),
       ),
     );

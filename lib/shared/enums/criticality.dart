@@ -1,6 +1,1 @@
-enum Criticality {
-  low,
-  medium,
-  high,
-  critical,
-}
+enum Criticality { low, medium, high, critical }

@@ -5,9 +5,5 @@ import 'app/app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(
-    const ProviderScope(
-      child: SmartAnomalyManagerApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: SmartAnomalyManagerApp()));
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-class AppAppBar extends StatelessWidget
-    implements PreferredSizeWidget {
+class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AppAppBar({super.key});
 
   @override

@@ -5,11 +5,6 @@ class ExportPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Text(
-        "Export",
-        style: TextStyle(fontSize: 32),
-      ),
-    );
+    return const Center(child: Text("Export", style: TextStyle(fontSize: 32)));
   }
 }

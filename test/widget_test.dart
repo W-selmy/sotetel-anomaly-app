@@ -1,18 +1,27 @@
-import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import 'package:smart_anomaly_manager/app/app.dart';
+import 'package:smart_anomaly_manager/core/database/app_database.dart';
+import 'package:smart_anomaly_manager/core/database/database_provider.dart';
 
 void main() {
-  testWidgets('application shell starts on the dashboard', (tester) async {
+  testWidgets('empty installation asks for the first administrator', (
+    tester,
+  ) async {
+    final database = AppDatabase(NativeDatabase.memory());
+    addTearDown(database.close);
+
     await tester.pumpWidget(
-      const ProviderScope(
-        child: SmartAnomalyManagerApp(),
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(database)],
+        child: const SmartAnomalyManagerApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('Smart Anomaly Manager'), findsOneWidget);
-    expect(find.text('Dashboard'), findsWidgets);
+    expect(find.text('Créer le premier administrateur'), findsOneWidget);
   });
 }

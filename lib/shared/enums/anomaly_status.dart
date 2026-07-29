@@ -1,6 +1,1 @@
-enum AnomalyStatus {
-  newAnomaly,
-  inProgress,
-  resolved,
-  closed,
-}
+enum AnomalyStatus { newAnomaly, inProgress, resolved, closed }

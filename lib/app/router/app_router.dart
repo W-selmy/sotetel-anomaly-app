@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 
-import '../../features/home/presentation/pages/home_shell.dart';
+import '../../features/auth/presentation/pages/auth_gate.dart';
 import 'app_routes.dart';
 
 class AppRouter {
@@ -11,7 +11,7 @@ class AppRouter {
     routes: [
       GoRoute(
         path: AppRoutes.dashboard,
-        builder: (context, state) => const HomeShellPage(),
+        builder: (context, state) => const AuthGate(),
       ),
     ],
   );
