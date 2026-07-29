@@ -13,12 +13,14 @@ enum UserRole {
 enum UserStatus {
   pending,
   active,
-  disabled;
+  disabled,
+  deleted;
 
   String get label => switch (this) {
     UserStatus.pending => 'En attente',
     UserStatus.active => 'Actif',
     UserStatus.disabled => 'Désactivé',
+    UserStatus.deleted => 'Supprimé',
   };
 }
 

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
-import 'package:file_selector/file_selector.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
@@ -75,9 +74,8 @@ class BackupService {
               'Anomalies : ${anomalies.length}\n'
               'Photos : ${photos.length}\n\n'
               'Ce fichier ZIP peut être ouvert par le gestionnaire de fichiers '
-              'Android. Pour récupérer les données dans l’application, utilisez '
-              'Paramètres > Restaurer une sauvegarde et sélectionnez ce ZIP.\n'
-              'Ne modifiez pas smart_anomaly_backup.json.',
+              'Android. Il contient une copie exploitable des données locales '
+              'et des photos de l’application.\n',
         ),
       );
     final documents = await getApplicationDocumentsDirectory();
@@ -105,7 +103,8 @@ class BackupService {
       ShareParams(
         subject: 'Sauvegarde Smart Anomaly Manager',
         text:
-            'Sauvegarde locale du ${DateFormat('dd/MM/yyyy HH:mm').format(exportedAt.toLocal())}',
+            'Sauvegarde locale du '
+            '${DateFormat('dd/MM/yyyy HH:mm').format(exportedAt.toLocal())}',
         files: [XFile(output.path, mimeType: 'application/zip')],
       ),
     );
@@ -116,131 +115,5 @@ class BackupService {
       anomalyCount: anomalies.length,
       photoCount: photos.length,
     );
-  }
-
-  Future<BackupSummary?> pickAndRestore() async {
-    final selected = await openFile(
-      acceptedTypeGroups: const [
-        XTypeGroup(
-          label: 'Sauvegarde Smart Anomaly Manager',
-          extensions: ['sambackup', 'zip'],
-        ),
-      ],
-    );
-    final selectedPath = selected?.path;
-    if (selectedPath == null) return null;
-    return restore(File(selectedPath));
-  }
-
-  Future<BackupSummary> restore(File backupFile) async {
-    Archive archive;
-    try {
-      archive = ZipDecoder().decodeBytes(await backupFile.readAsBytes());
-    } on Object {
-      throw const BackupException(
-        'Le fichier sélectionné n’est pas une sauvegarde valide.',
-      );
-    }
-    final manifestFile = archive.files
-        .where((item) => item.name == _manifestName && item.isFile)
-        .firstOrNull;
-    final manifestBytes = manifestFile?.readBytes();
-    if (manifestBytes == null) {
-      throw const BackupException('Manifeste de sauvegarde introuvable.');
-    }
-
-    late Map<String, Object?> json;
-    try {
-      json = jsonDecode(utf8.decode(manifestBytes)) as Map<String, Object?>;
-    } on Object {
-      throw const BackupException('Manifeste de sauvegarde illisible.');
-    }
-    if (json['formatVersion'] != _formatVersion) {
-      throw const BackupException(
-        'Cette version de sauvegarde n’est pas compatible.',
-      );
-    }
-
-    try {
-      final users = _decodeRows(json, 'users', User.fromJson);
-      final anomalies = _decodeRows(json, 'anomalies', Anomaly.fromJson);
-      final photos = _decodeRows(json, 'photos', AnomalyPhoto.fromJson);
-      final events = _decodeRows(json, 'events', AnomalyEvent.fromJson);
-
-      await _restorePhotoFiles(archive, photos);
-      await _database.transaction(() async {
-        await _database.delete(_database.appSessions).go();
-        await _database.delete(_database.anomalyEvents).go();
-        await _database.delete(_database.anomalyPhotos).go();
-        await _database.delete(_database.anomalies).go();
-        await _database.delete(_database.users).go();
-
-        await _database.batch((batch) {
-          batch.insertAll(_database.users, users);
-          batch.insertAll(_database.anomalies, anomalies);
-          batch.insertAll(_database.anomalyPhotos, photos);
-          batch.insertAll(_database.anomalyEvents, events);
-        });
-      });
-
-      final exportedAt = DateTime.parse(json['exportedAtUtc']! as String);
-      return BackupSummary(
-        exportedAtUtc: exportedAt,
-        userCount: users.length,
-        anomalyCount: anomalies.length,
-        photoCount: photos.length,
-      );
-    } on BackupException {
-      rethrow;
-    } on Object {
-      throw const BackupException(
-        'La sauvegarde est incomplète ou contient des données invalides.',
-      );
-    }
-  }
-
-  List<T> _decodeRows<T>(
-    Map<String, Object?> json,
-    String key,
-    T Function(Map<String, dynamic>) decode,
-  ) {
-    final rows = json[key];
-    if (rows is! List) {
-      throw BackupException('Section « $key » manquante.');
-    }
-    return rows
-        .map((row) => decode(Map<String, dynamic>.from(row! as Map)))
-        .toList(growable: false);
-  }
-
-  Future<void> _restorePhotoFiles(
-    Archive archive,
-    List<AnomalyPhoto> photos,
-  ) async {
-    final documents = await getApplicationDocumentsDirectory();
-    for (final photo in photos) {
-      final relative = path.normalize(photo.relativePath);
-      if (path.isAbsolute(relative) ||
-          relative.startsWith('..') ||
-          !relative.startsWith('photos${path.separator}')) {
-        throw const BackupException(
-          'Un chemin de photo non sécurisé a été détecté.',
-        );
-      }
-      final archivedName = photo.relativePath.replaceAll(r'\', '/');
-      final entry = archive.files
-          .where(
-            (item) =>
-                item.isFile && item.name.replaceAll(r'\', '/') == archivedName,
-          )
-          .firstOrNull;
-      final bytes = entry?.readBytes();
-      if (bytes == null) {
-        throw BackupException('Photo manquante : ${photo.relativePath}');
-      }
-      final destination = File(path.join(documents.path, relative));
-      await destination.parent.create(recursive: true);
-      await destination.writeAsBytes(bytes, flush: true);
-    }
   }
 }

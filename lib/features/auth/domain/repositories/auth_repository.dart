@@ -35,4 +35,6 @@ abstract class AuthRepository {
   Future<void> grantApproverRole(String userId);
 
   Future<void> promoteToAdmin(String userId);
+
+  Future<void> deleteAccount(String userId);
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../providers/navigation_provider.dart';
 
 class AppBottomNavigation extends ConsumerWidget {
@@ -9,29 +10,33 @@ class AppBottomNavigation extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(navigationIndexProvider);
+    final strings = AppStrings.of(context);
 
     return NavigationBar(
       selectedIndex: index,
       onDestinationSelected: (value) {
         ref.read(navigationIndexProvider.notifier).state = value;
       },
-      destinations: const [
+      destinations: [
         NavigationDestination(
-          icon: Icon(Icons.dashboard_outlined),
-          selectedIcon: Icon(Icons.dashboard),
-          label: "Dashboard",
+          icon: const Icon(Icons.dashboard_outlined),
+          selectedIcon: const Icon(Icons.dashboard),
+          label: strings.text('dashboard'),
         ),
         NavigationDestination(
-          icon: Icon(Icons.warning_amber_outlined),
-          selectedIcon: Icon(Icons.warning),
-          label: "Anomalies",
+          icon: const Icon(Icons.warning_amber_outlined),
+          selectedIcon: const Icon(Icons.warning),
+          label: strings.text('anomalies'),
         ),
         NavigationDestination(
-          icon: Icon(Icons.inventory_2_outlined),
-          selectedIcon: Icon(Icons.inventory_2),
-          label: "Archives",
+          icon: const Icon(Icons.inventory_2_outlined),
+          selectedIcon: const Icon(Icons.inventory_2),
+          label: strings.text('archives'),
         ),
-        NavigationDestination(icon: Icon(Icons.settings), label: "Settings"),
+        NavigationDestination(
+          icon: const Icon(Icons.settings),
+          label: strings.text('settings'),
+        ),
       ],
     );
   }

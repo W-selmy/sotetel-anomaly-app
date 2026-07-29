@@ -16,8 +16,10 @@ locale et utilisable hors ligne.
 - cycle `Nouvelle → En cours → Résolue → Clôturée → Archivée` ;
 - historique auditable de chaque changement ;
 - dashboard local avec KPI, statuts, catégories et activité récente ;
-- sauvegarde/restauration ZIP lisible par Android des comptes, anomalies et
-  photos.
+- export ZIP lisible et partageable sur Android des comptes, anomalies et
+  photos ;
+- thème clair/sombre, langues française, anglaise et arabe ;
+- écran À propos avec les informations techniques du projet.
 
 Les données d’une installation ne sont pas synchronisées avec un autre
 appareil. Il n’existe ni serveur ni compte cloud.

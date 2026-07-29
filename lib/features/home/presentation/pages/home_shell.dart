@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../../../anomaly/presentation/pages/anomaly_list_page.dart';
 import '../../../anomaly/presentation/pages/create_anomaly_page.dart';
 import '../../../archive/presentation/pages/archive_page.dart';
@@ -17,6 +18,7 @@ class HomeShellPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(navigationIndexProvider);
+    final strings = AppStrings.of(context);
 
     final pages = const [
       DashboardPage(),
@@ -30,23 +32,21 @@ class HomeShellPage extends ConsumerWidget {
         title: const Text('Smart Anomaly Manager'),
         actions: [
           IconButton(
-            tooltip: 'Se déconnecter',
+            tooltip: strings.text('logout'),
             onPressed: () async {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('Se déconnecter ?'),
-                  content: const Text(
-                    'Vous devrez saisir de nouveau votre mot de passe.',
-                  ),
+                  title: Text(strings.text('logoutTitle')),
+                  content: Text(strings.text('logoutMessage')),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.of(context).pop(false),
-                      child: const Text('Annuler'),
+                      child: Text(strings.text('cancel')),
                     ),
                     FilledButton(
                       onPressed: () => Navigator.of(context).pop(true),
-                      child: const Text('Se déconnecter'),
+                      child: Text(strings.text('logout')),
                     ),
                   ],
                 ),
@@ -77,7 +77,7 @@ class HomeShellPage extends ConsumerWidget {
                 }
               },
               icon: const Icon(Icons.add),
-              label: const Text('Nouvelle anomalie'),
+              label: Text(strings.text('newAnomaly')),
             )
           : null,
       bottomNavigationBar: const AppBottomNavigation(),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../../../../shared/enums/anomaly_status.dart';
 import '../../../../shared/enums/criticality.dart';
 import '../../domain/entities/anomaly.dart';
@@ -23,6 +24,7 @@ class _AnomalyListPageState extends ConsumerState<AnomalyListPage> {
   @override
   Widget build(BuildContext context) {
     final anomalies = ref.watch(activeAnomaliesProvider);
+    final strings = AppStrings.of(context);
 
     return CustomScrollView(
       slivers: [
@@ -33,12 +35,12 @@ class _AnomalyListPageState extends ConsumerState<AnomalyListPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Anomalies',
+                  strings.text('anomalies'),
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 12),
                 SearchBar(
-                  hintText: 'Référence, titre, site…',
+                  hintText: strings.text('searchAnomaly'),
                   leading: const Icon(Icons.search),
                   onChanged: (value) {
                     setState(() => _query = value.trim().toLowerCase());
@@ -50,7 +52,7 @@ class _AnomalyListPageState extends ConsumerState<AnomalyListPage> {
                   child: Row(
                     children: [
                       ChoiceChip(
-                        label: const Text('Toutes'),
+                        label: Text(strings.text('all')),
                         selected: _statusFilter == null,
                         onSelected: (_) {
                           setState(() => _statusFilter = null);
@@ -60,7 +62,7 @@ class _AnomalyListPageState extends ConsumerState<AnomalyListPage> {
                       for (final status in AnomalyStatus.values)
                         if (status != AnomalyStatus.archived) ...[
                           ChoiceChip(
-                            label: Text(status.label),
+                            label: Text(strings.text('status_${status.name}')),
                             selected: _statusFilter == status,
                             onSelected: (_) {
                               setState(() => _statusFilter = status);
@@ -70,7 +72,7 @@ class _AnomalyListPageState extends ConsumerState<AnomalyListPage> {
                         ],
                       FilterChip(
                         avatar: const Icon(Icons.priority_high, size: 18),
-                        label: const Text('Urgentes'),
+                        label: Text(strings.text('urgent')),
                         selected: _urgentOnly,
                         onSelected: (value) {
                           setState(() => _urgentOnly = value);

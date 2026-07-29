@@ -59,6 +59,7 @@ class LocalAuthRepository implements AuthRepository {
   @override
   Stream<List<AppUser>> watchUsers() {
     final query = _database.select(_database.users)
+      ..where((table) => table.status.equals(UserStatus.deleted.name).not())
       ..orderBy([(table) => OrderingTerm.asc(table.displayName)]);
     return query.watch().map(
       (rows) => rows.map(_toDomain).toList(growable: false),
@@ -176,8 +177,8 @@ class LocalAuthRepository implements AuthRepository {
         'Ce compte attend la validation d’un administrateur.',
       );
     }
-    if (status == UserStatus.disabled) {
-      throw const AuthException('Ce compte est désactivé.');
+    if (status == UserStatus.disabled || status == UserStatus.deleted) {
+      throw const AuthException('Ce compte est désactivé ou supprimé.');
     }
 
     final now = DateTime.now().toUtc();
@@ -324,6 +325,50 @@ class LocalAuthRepository implements AuthRepository {
     if (affected == 0) {
       throw const AuthException('Compte introuvable.');
     }
+  }
+
+  @override
+  Future<void> deleteAccount(String userId) async {
+    final actor = await _requireCurrentUser();
+    if (!actor.isAdmin) {
+      throw const AuthException(
+        'Seul un administrateur peut supprimer un compte.',
+      );
+    }
+    if (actor.id == userId) {
+      throw const AuthException(
+        'Vous ne pouvez pas supprimer le compte actuellement connecté.',
+      );
+    }
+
+    final targetQuery = _database.select(_database.users)
+      ..where((table) => table.id.equals(userId));
+    final target = await targetQuery.getSingleOrNull();
+    if (target == null || target.status == UserStatus.deleted.name) {
+      throw const AuthException('Compte introuvable.');
+    }
+
+    if (target.role == UserRole.admin.name) {
+      final otherAdminsQuery = _database.select(_database.users)
+        ..where(
+          (table) =>
+              table.role.equals(UserRole.admin.name) &
+              table.status.equals(UserStatus.active.name) &
+              table.id.equals(userId).not(),
+        );
+      if ((await otherAdminsQuery.get()).isEmpty) {
+        throw const AuthException(
+          'Le dernier administrateur actif ne peut pas être supprimé.',
+        );
+      }
+    }
+
+    await (_database.update(_database.users)
+          ..where((table) => table.id.equals(userId)))
+        .write(db.UsersCompanion(status: Value(UserStatus.deleted.name)));
+    await (_database.delete(
+      _database.appSessions,
+    )..where((table) => table.userId.equals(userId))).go();
   }
 
   Future<AppUser> _requireCurrentUser() async {

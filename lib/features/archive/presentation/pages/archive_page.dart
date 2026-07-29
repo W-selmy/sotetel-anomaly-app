@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../../../anomaly/presentation/providers/anomaly_provider.dart';
 import '../../../anomaly/presentation/widgets/anomaly_card.dart';
 
@@ -9,6 +10,7 @@ class ArchivePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppStrings.of(context);
     final archived = ref.watch(archivedAnomaliesProvider);
 
     return RefreshIndicator(
@@ -21,11 +23,11 @@ class ArchivePage extends ConsumerWidget {
         error: (error, stackTrace) => ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(24),
-          children: const [
-            SizedBox(height: 120),
-            Icon(Icons.cloud_off_outlined, size: 56),
-            SizedBox(height: 16),
-            Center(child: Text('Impossible de charger les archives.')),
+          children: [
+            const SizedBox(height: 120),
+            const Icon(Icons.cloud_off_outlined, size: 56),
+            const SizedBox(height: 16),
+            Center(child: Text(strings.text('archivesError'))),
           ],
         ),
         data: (items) {
@@ -42,16 +44,12 @@ class ArchivePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Aucune anomalie archivée',
+                  strings.text('noArchived'),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Les anomalies résolues puis archivées par un administrateur '
-                  'apparaîtront ici.',
-                  textAlign: TextAlign.center,
-                ),
+                Text(strings.text('archivesHint'), textAlign: TextAlign.center),
               ],
             );
           }
@@ -61,7 +59,7 @@ class ArchivePage extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
             children: [
               Text(
-                '${items.length} anomalie${items.length > 1 ? 's' : ''} archivée${items.length > 1 ? 's' : ''}',
+                '${items.length} ${strings.text('archivedAnomalies')}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 8),

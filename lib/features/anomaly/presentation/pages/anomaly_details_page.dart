@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../../../../shared/enums/anomaly_status.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../data/repositories/local_anomaly_repository.dart';
@@ -119,7 +120,9 @@ class _DetailsBody extends ConsumerWidget {
                 ),
                 _InfoRow(
                   icon: Icons.priority_high,
-                  label: 'Criticité ${anomaly.criticality.label}',
+                  label:
+                      'Criticité '
+                      '${AppStrings.of(context).text('criticality_${anomaly.criticality.name}')}',
                 ),
                 if (anomaly.equipmentType != null)
                   _InfoRow(

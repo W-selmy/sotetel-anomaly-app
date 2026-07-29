@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../../../../shared/enums/anomaly_status.dart';
 
 class AnomalyStatusChip extends StatelessWidget {
@@ -35,7 +36,7 @@ class AnomalyStatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        status.label,
+        AppStrings.of(context).text('status_${status.name}'),
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: colors.foreground,
           fontWeight: FontWeight.w700,

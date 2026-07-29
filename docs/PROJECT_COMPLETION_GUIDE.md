@@ -6,12 +6,15 @@ Le socle décrit dans ce guide est maintenant implémenté dans le dépôt :
 
 - base locale Drift et historique des actions ;
 - comptes, approbation, rôles, Argon2id et récupération de mot de passe ;
+- suppression logique des comptes par un administrateur, avec protection du
+  compte courant et conservation de l’auteur des anomalies ;
 - formulaire d’anomalie, GPS, quatre photos maximum et date automatique ;
 - moteur de recommandation JSON avec criticité et message de repli ;
 - workflow complet, modification contrôlée et archives ;
 - dashboard opérationnel alimenté par les données locales ;
-- sauvegarde/restauration des comptes, anomalies, événements et photos ;
+- export ZIP des comptes, anomalies, événements et photos ;
 - interface Material 3 en français.
+- thèmes clair/sombre, langues française, anglaise et arabe, et écran À propos.
 
 Validation : `flutter analyze` sans erreur, 15 tests automatisés réussis et
 APK debug Android construit avec succès.
@@ -43,7 +46,7 @@ Il n'y a pas de serveur, pas de cloud et pas de partage entre plusieurs téléph
 
 ### Conséquence importante
 
-Les comptes et données appartiennent à une installation précise de l'application. Une désinstallation ou une perte du téléphone peut supprimer toutes les données. L'export et la restauration d'une sauvegarde sont donc des fonctionnalités obligatoires, pas des options.
+Les comptes et données appartiennent à une installation précise de l'application. Une désinstallation ou une perte du téléphone peut supprimer toutes les données. L'application fournit un export ZIP consultable et partageable, mais ne propose plus de restauration dans l'application.
 
 ---
 
@@ -462,7 +465,7 @@ Champs :
 | Promouvoir un administrateur | Non | Non | Oui |
 | Archiver une anomalie clôturée | Non | Non | Oui |
 | Exporter une sauvegarde complète | Non | Non | Oui |
-| Restaurer une sauvegarde | Non | Non | Oui |
+| Restaurer une sauvegarde | Non disponible | Non disponible | Non disponible |
 
 Toute vérification doit exister dans le domaine ou le service métier, pas seulement en masquant un bouton.
 
@@ -941,16 +944,16 @@ Si le GPS échoue :
 
 ---
 
-## 14. Sauvegarde et restauration
+## 14. Export ZIP
 
 ### 14.1 Format
 
-Créer une archive contenant :
+Créer une archive Android standard contenant :
 
 ```text
-backup/
-|-- manifest.json
-|-- database.sqlite
+smart-anomaly-AAAAMMJJ-HHMM.zip
+|-- smart_anomaly_backup.json
+|-- LISEZ-MOI.txt
 `-- photos/
 ```
 
@@ -968,21 +971,14 @@ Le manifeste contient :
 ### 14.2 Export
 
 - réservé à l'administrateur ;
-- demander le mot de passe ;
-- fermer proprement ou copier la base avec une API sûre ;
+- produire un JSON versionné depuis les tables Drift ;
 - partager le fichier via Android ;
 - ne jamais exporter pendant une transaction.
 
-### 14.3 Import
+### 14.3 Limite volontaire
 
-- afficher un avertissement clair ;
-- vérifier le manifeste ;
-- vérifier la version ;
-- vérifier l'intégrité ;
-- créer une sauvegarde de sécurité avant remplacement ;
-- restaurer dans un dossier temporaire ;
-- remplacer uniquement après validation complète ;
-- redémarrer l'état Riverpod.
+Le ZIP est destiné à la consultation et au partage externe. Aucun import ou
+remplacement de la base locale n'est proposé dans cette version.
 
 ---
 
@@ -1009,7 +1005,7 @@ Les deux commandes doivent réussir avant de continuer.
 - [ ] Phase 7 - Workflow, permissions et historique
 - [ ] Phase 8 - GPS et photos
 - [ ] Phase 9 - Dashboard statistique
-- [ ] Phase 10 - Sauvegarde et restauration
+- [x] Phase 10 - Export ZIP Android
 - [ ] Phase 11 - Finition et APK de soutenance
 
 ### Phase 0 - Stabiliser le projet
@@ -1218,7 +1214,7 @@ Les deux commandes doivent réussir avant de continuer.
 - aucune erreur avec base vide ;
 - dashboard fluide avec 5 000 anomalies.
 
-### Phase 10 - Sauvegarde
+### Phase 10 - Export ZIP
 
 #### Travaux
 
@@ -1226,16 +1222,14 @@ Les deux commandes doivent réussir avant de continuer.
 - manifeste ;
 - photos ;
 - contrôle d'intégrité ;
-- import sécurisé ;
-- confirmation administrateur.
+- partage Android ;
+- autorisation administrateur.
 
 #### Critère de sortie
 
 - sauvegarder ;
-- supprimer l'application de test ;
-- réinstaller ;
-- restaurer ;
-- retrouver comptes, anomalies, événements et photos.
+- ouvrir le ZIP sur Android ;
+- vérifier le manifeste, les événements et les photos.
 
 ### Phase 11 - Finition
 
@@ -1305,7 +1299,7 @@ Les deux commandes doivent réussir avant de continuer.
 5. ajouter GPS et photos ;
 6. changer les statuts ;
 7. archiver ;
-8. exporter et restaurer.
+8. exporter et ouvrir le ZIP.
 
 ---
 
@@ -1357,8 +1351,8 @@ Le MVP est prêt pour une démonstration lorsque le scénario suivant fonctionne
 8. passage à `IN_PROGRESS`, puis `RESOLVED`, puis `CLOSED` ;
 9. archivage ;
 10. mise à jour du dashboard ;
-11. export d'une sauvegarde ;
-12. restauration complète.
+11. export et ouverture du ZIP ;
+12. contrôle de la persistance du thème et de la langue.
 
 ---
 

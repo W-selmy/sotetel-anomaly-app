@@ -100,6 +100,10 @@ class AuthController extends AsyncNotifier<AuthSnapshot> {
   Future<void> promoteToAdmin(String userId) {
     return _repository.promoteToAdmin(userId);
   }
+
+  Future<void> deleteAccount(String userId) {
+    return _repository.deleteAccount(userId);
+  }
 }
 
 final authControllerProvider =

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../shared/enums/anomaly_status.dart';
 import '../../../../shared/enums/criticality.dart';
@@ -15,6 +16,7 @@ class DashboardPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppStrings.of(context);
     final active = ref.watch(activeAnomaliesProvider);
     final archived = ref.watch(archivedAnomaliesProvider);
     final user = ref.watch(authControllerProvider).valueOrNull?.currentUser;
@@ -96,25 +98,25 @@ class DashboardPage extends ConsumerWidget {
                       childAspectRatio: columns == 4 ? 1.55 : 1.32,
                       children: [
                         _KpiCard(
-                          label: 'Anomalies actives',
+                          label: strings.text('activeAnomalies'),
                           value: activeItems.length,
                           icon: Icons.warning_amber_rounded,
                           color: AppColors.info,
                         ),
                         _KpiCard(
-                          label: 'Priorité haute',
+                          label: strings.text('highPriority'),
                           value: urgent,
                           icon: Icons.priority_high_rounded,
                           color: AppColors.error,
                         ),
                         _KpiCard(
-                          label: 'En traitement',
+                          label: strings.text('processing'),
                           value: inProgress,
                           icon: Icons.engineering_outlined,
                           color: const Color(0xFF7C3AED),
                         ),
                         _KpiCard(
-                          label: 'À archiver',
+                          label: strings.text('toArchive'),
                           value: awaitingArchive,
                           icon: Icons.task_alt,
                           color: AppColors.success,
@@ -125,8 +127,9 @@ class DashboardPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 _DashboardSection(
-                  title: 'Répartition par statut',
-                  subtitle: '${activeItems.length} dossiers actifs',
+                  title: strings.text('statusDistribution'),
+                  subtitle:
+                      '${activeItems.length} ${strings.text('activeRecords')}',
                   child: _StatusDistribution(
                     counts: statusCounts,
                     total: activeItems.length,
@@ -134,12 +137,10 @@ class DashboardPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 _DashboardSection(
-                  title: 'Principales catégories',
-                  subtitle: 'Volume des anomalies actives',
+                  title: strings.text('mainCategories'),
+                  subtitle: strings.text('activeVolume'),
                   child: categories.isEmpty
-                      ? const _InlineEmpty(
-                          message: 'Aucune donnée de catégorie disponible.',
-                        )
+                      ? _InlineEmpty(message: strings.text('noCategoryData'))
                       : Column(
                           children: [
                             for (final entry in categories.take(5))
@@ -153,20 +154,18 @@ class DashboardPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 _DashboardSection(
-                  title: 'Activité récente',
+                  title: strings.text('recentActivity'),
                   subtitle:
-                      '${archivedItems.length} dossier${archivedItems.length > 1 ? 's' : ''} archivé${archivedItems.length > 1 ? 's' : ''}',
+                      '${archivedItems.length} '
+                      '${strings.text('archivedRecords')}',
                   trailing: TextButton(
                     onPressed: () {
                       ref.read(navigationIndexProvider.notifier).state = 1;
                     },
-                    child: const Text('Voir tout'),
+                    child: Text(strings.text('seeAll')),
                   ),
                   child: activeItems.isEmpty
-                      ? const _InlineEmpty(
-                          message:
-                              'Créez une anomalie pour alimenter le dashboard.',
-                        )
+                      ? _InlineEmpty(message: strings.text('dashboardEmpty'))
                       : Column(
                           children: [
                             for (final item in activeItems.take(3))
@@ -194,6 +193,7 @@ class _DashboardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -202,14 +202,14 @@ class _DashboardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Bonjour, $displayName',
+                '${strings.text('hello')}, $displayName',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
-                'Vue opérationnelle des incidents terrain',
+                strings.text('operationalView'),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],
@@ -220,7 +220,7 @@ class _DashboardHeader extends StatelessWidget {
           child: Chip(
             avatar: const Icon(Icons.offline_bolt_outlined, size: 18),
             label: Text(
-              'Local • '
+              '${strings.text('local')} • '
               '${lastUpdated.hour.toString().padLeft(2, '0')}:'
               '${lastUpdated.minute.toString().padLeft(2, '0')}',
             ),
@@ -341,6 +341,7 @@ class _StatusDistribution extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final colors = <AnomalyStatus, Color>{
       AnomalyStatus.newAnomaly: AppColors.info,
       AnomalyStatus.inProgress: const Color(0xFF7C3AED),
@@ -348,7 +349,7 @@ class _StatusDistribution extends StatelessWidget {
       AnomalyStatus.closed: const Color(0xFF64748B),
     };
     if (total == 0) {
-      return const _InlineEmpty(message: 'Aucune anomalie active.');
+      return _InlineEmpty(message: strings.text('noActiveAnomaly'));
     }
     return Column(
       children: [
@@ -373,7 +374,7 @@ class _StatusDistribution extends StatelessWidget {
             for (final entry in counts.entries)
               _LegendItem(
                 color: colors[entry.key]!,
-                label: entry.key.label,
+                label: strings.text('status_${entry.key.name}'),
                 value: entry.value,
               ),
           ],
@@ -492,14 +493,15 @@ class _DashboardError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(24),
-      children: const [
-        SizedBox(height: 140),
-        Icon(Icons.error_outline, size: 56),
-        SizedBox(height: 12),
-        Center(child: Text('Impossible de charger le tableau de bord.')),
+      children: [
+        const SizedBox(height: 140),
+        const Icon(Icons.error_outline, size: 56),
+        const SizedBox(height: 12),
+        Center(child: Text(strings.text('dashboardError'))),
       ],
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_strings.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../domain/entities/anomaly.dart';
 import '../pages/anomaly_details_page.dart';
@@ -95,7 +96,9 @@ class AnomalyCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          anomaly.criticality.label,
+                          AppStrings.of(
+                            context,
+                          ).text('criticality_${anomaly.criticality.name}'),
                           style: TextStyle(
                             color: criticalityColor,
                             fontWeight: FontWeight.w700,

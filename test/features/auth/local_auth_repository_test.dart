@@ -171,4 +171,46 @@ void main() {
       UserStatus.active,
     );
   });
+
+  test('administrator can delete another account safely', () async {
+    await repository.createFirstAdmin(
+      loginId: 'admin',
+      displayName: 'Responsable',
+      password: 'password-123',
+    );
+    final technician = await repository.registerTechnician(
+      loginId: 'tech-delete',
+      displayName: 'Compte à supprimer',
+      password: 'password-456',
+    );
+    await repository.login(loginId: 'admin', password: 'password-123');
+    await repository.approveUser(technician.user.id);
+    await repository.deleteAccount(technician.user.id);
+
+    final visibleUsers = await repository.watchUsers().first;
+    expect(visibleUsers.any((user) => user.id == technician.user.id), isFalse);
+    final deletedRow = await (database.select(
+      database.users,
+    )..where((table) => table.id.equals(technician.user.id))).getSingle();
+    expect(deletedRow.status, UserStatus.deleted.name);
+    await repository.logout();
+    await expectLater(
+      repository.login(loginId: 'tech-delete', password: 'password-456'),
+      throwsA(isA<AuthException>()),
+    );
+  });
+
+  test('administrator cannot delete the current account', () async {
+    final admin = await repository.createFirstAdmin(
+      loginId: 'admin',
+      displayName: 'Responsable',
+      password: 'password-123',
+    );
+    await repository.login(loginId: 'admin', password: 'password-123');
+
+    await expectLater(
+      repository.deleteAccount(admin.user.id),
+      throwsA(isA<AuthException>()),
+    );
+  });
 }
