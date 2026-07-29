@@ -1,0 +1,72 @@
+name: smart_anomaly_manager
+description: A smart anomaly management Flutter application.
+version: 1.0.0+1
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Architecture
+  flutter_riverpod: ^2.6.1
+  go_router: ^17.3.0
+
+  # Database
+ 
+
+  # Serialization
+  freezed_annotation:
+  json_annotation:
+
+  # Device
+  geolocator:
+  permission_handler:
+  device_info_plus:
+  package_info_plus:
+  connectivity_plus:
+
+  # Media
+  image_picker:
+  file_picker:
+
+  # Utilities
+  intl: ^0.20.3
+  uuid: ^4.6.0
+  logger:
+
+  # Export
+  csv:
+  share_plus:
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints:
+
+  build_runner: ^2.4.13
+ 
+  freezed:
+  json_serializable:
+
+  flutter_native_splash:
+  flutter_launcher_icons:
+  isar_generator: ^3.1.0+1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/config/
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/translations/
+
+  fonts: []
+

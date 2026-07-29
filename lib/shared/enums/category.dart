@@ -1,0 +1,15 @@
+enum Category {
+  electrical,
+  energy,
+  network,
+  fiber,
+  airConditioning,
+  security,
+  cabling,
+  civilEngineering,
+  environment,
+  siteAccess,
+  activeEquipment,
+  documentation,
+  other,
+}
