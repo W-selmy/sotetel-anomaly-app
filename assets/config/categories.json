@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "categories": [
+    {"id": "ELECTRICAL", "label": "Électrique"},
+    {"id": "ENERGY", "label": "Énergie"},
+    {"id": "NETWORK", "label": "Réseau / Transmission"},
+    {"id": "FIBER", "label": "Fibre optique"},
+    {"id": "ACTIVE_EQUIPMENT", "label": "Équipement actif"},
+    {"id": "COOLING", "label": "Climatisation / Température"},
+    {"id": "SECURITY", "label": "Sécurité"},
+    {"id": "CABLING", "label": "Câblage"},
+    {"id": "CIVIL", "label": "Structure / Génie civil"},
+    {"id": "ENVIRONMENT", "label": "Environnement"},
+    {"id": "SITE_ACCESS", "label": "Accès au site"},
+    {"id": "DOCUMENTATION", "label": "Anomalie documentaire"},
+    {"id": "OTHER", "label": "Autre"}
+  ]
+}

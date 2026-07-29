@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "sites": [
+    {"id": "ARIANA_CENTRE", "label": "Site Ariana Centre"},
+    {"id": "TUNIS_NORD", "label": "Site Tunis Nord"},
+    {"id": "BEN_AROUS", "label": "Site Ben Arous"},
+    {"id": "BIZERTE", "label": "Site Bizerte"},
+    {"id": "SOUSSE", "label": "Site Sousse"},
+    {"id": "SFAX_NORD", "label": "Site Sfax Nord"},
+    {"id": "KAIROUAN", "label": "Site Kairouan"},
+    {"id": "NABEUL", "label": "Site Nabeul"},
+    {"id": "GABES", "label": "Site Gabès"},
+    {"id": "MEDENINE", "label": "Site Médenine"},
+    {"id": "OTHER", "label": "Autre site"}
+  ]
+}

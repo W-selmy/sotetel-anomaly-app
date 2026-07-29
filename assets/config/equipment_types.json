@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "equipmentTypes": [
+    {"id": "ELECTRICAL_PANEL", "label": "Tableau électrique"},
+    {"id": "RECTIFIER", "label": "Redresseur"},
+    {"id": "UPS", "label": "Onduleur"},
+    {"id": "BATTERY_BANK", "label": "Banc de batteries"},
+    {"id": "ROUTER", "label": "Routeur"},
+    {"id": "SWITCH", "label": "Switch"},
+    {"id": "MODEM", "label": "Modem"},
+    {"id": "RADIO", "label": "Équipement radio"},
+    {"id": "FIBER_BOX", "label": "Boîtier fibre"},
+    {"id": "AIR_CONDITIONER", "label": "Climatiseur"},
+    {"id": "SECURITY_CAMERA", "label": "Caméra de sécurité"},
+    {"id": "OTHER", "label": "Autre équipement"}
+  ]
+}

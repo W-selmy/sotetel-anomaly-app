@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "fallback": "Aucune recommandation prédéfinie trouvée. Effectuer un diagnostic manuel.",
+  "validationNotice": "Les recommandations doivent être validées par un responsable technique avant la soutenance."
+}
