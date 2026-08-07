@@ -16,9 +16,6 @@ Le socle décrit dans ce guide est maintenant implémenté dans le dépôt :
 - interface Material 3 en français.
 - thèmes clair/sombre, langues française, anglaise et arabe, et écran À propos.
 
-Validation : `flutter analyze` sans erreur, 15 tests automatisés réussis et
-APK debug Android construit avec succès.
-
 ## Guide de réalisation Android, hors ligne et pas à pas
 
 Version du guide : 29 juillet 2026  
@@ -42,11 +39,9 @@ Toutes les données restent dans le stockage privé du téléphone :
 - recommandations ;
 - sauvegardes.
 
-Il n'y a pas de serveur, pas de cloud et pas de partage entre plusieurs téléphones.
-
 ### Conséquence importante
 
-Les comptes et données appartiennent à une installation précise de l'application. Une désinstallation ou une perte du téléphone peut supprimer toutes les données. L'application fournit un export ZIP consultable et partageable, mais ne propose plus de restauration dans l'application.
+Les comptes et données appartiennent à une installation précise de l'application. Une désinstallation ou une perte du téléphone peut supprimer toutes les données. L'application fournit un export ZIP consultable et partageable.
 
 ---
 
@@ -72,8 +67,6 @@ Un technicien connecté remplit un formulaire guidé :
 4. photos, avec un maximum de quatre ;
 5. recommandation calculée ;
 6. vérification et enregistrement.
-
-La date et l'heure sont générées automatiquement par l'appareil. Elles ne sont pas saisies manuellement.
 
 ### 2.3 Moteur de recommandations
 
@@ -116,60 +109,6 @@ Si l'administrateur archive directement une anomalie `RESOLVED`, l'application d
 2. ajout d'un événement d'historique ;
 3. passage de `CLOSED` à `ARCHIVED` ;
 4. ajout d'un second événement d'historique.
-
----
-
-## 3. Audit du dépôt actuel
-
-### 3.1 État général
-
-Le dépôt est un squelette de prototype. La structure feature-first existe, mais l'application n'est pas encore fonctionnelle.
-
-Constats confirmés :
-
-- le projet ne compile pas dans son état actuel ;
-- le routeur importe un dashboard depuis un chemin inexistant ;
-- le Home Shell importe un fichier d'historique mal orthographié ;
-- `AppDatabase` est vide ;
-- l'initialisation de la base est commentée ;
-- le repository réel n'implémente pas le contrat du domaine ;
-- l'application utilise uniquement un repository en mémoire ;
-- le test généré référence une ancienne classe `MyApp` inexistante ;
-- 15 fichiers Dart métier sont vides ;
-- les cinq fichiers JSON de configuration sont vides ;
-- les fichiers présents dans `docs/` sont vides ;
-- les permissions Android de localisation et de caméra ne sont pas configurées ;
-- l'identifiant Android utilise encore `com.example`.
-
-### 3.2 Avancement réaliste
-
-| Domaine | État estimé |
-|---|---:|
-| Structure des dossiers | 70 % |
-| Thème de base | 40 % |
-| Navigation | 20 % |
-| Authentification locale | 0 % |
-| Modèle métier | 25 % |
-| Base locale | 5 % |
-| Liste des anomalies | 15 % |
-| Création et modification | 0 % |
-| Moteur de recommandations | 0 % |
-| GPS et photos | 0 % |
-| Historique et archivage | 0 % |
-| Dashboard | 5 % |
-| Sauvegarde | 0 % |
-| Tests utiles | 0 % |
-
-Avancement fonctionnel global estimé : **10 à 15 %**.
-
-### 3.3 Dette à supprimer immédiatement
-
-- Supprimer ou déplacer les dossiers vides situés hors de `lib/` : `app/`, `database/` et `shared/`.
-- Renommer `histtory_page.dart` en `history_page.dart`.
-- Corriger l'import du dashboard.
-- Retirer le test de compteur généré par Flutter.
-- Ne pas conserver simultanément un faux repository et une implémentation réelle sans mécanisme explicite de configuration.
-- Ne jamais modifier manuellement `*.g.dart`.
 
 ---
 
@@ -556,11 +495,6 @@ RuleMatchResult(
   criticality: Criticality.critical,
   recommendation: null,
 )
-```
-
-### 8.5 Sécurité des recommandations
-
-Les recommandations électriques, de sécurité ou liées aux équipements actifs doivent être validées par un encadrant technique. L'application ne doit pas inventer une procédure dangereuse.
 
 ---
 
@@ -1096,9 +1030,6 @@ Les deux commandes doivent réussir avant de continuer.
 - aucune correspondance ;
 - JSON invalide.
 
-#### Critère de sortie
-
-- moteur pur, déterministe et couvert par tests.
 
 ### Phase 4 - Première fonctionnalité verticale
 

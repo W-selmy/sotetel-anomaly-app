@@ -69,14 +69,9 @@ class AboutPage extends StatelessWidget {
           _AboutCard(
             icon: Icons.person_outline,
             title: content.authorTitle,
-            body: AppConfig.author,
+            body: '${AppConfig.author}\nLinkedIn: www.linkedin.com/in/waelselmi',
           ),
           const SizedBox(height: 12),
-          Text(
-            content.stageNotice,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
         ],
       ),
     );
@@ -138,7 +133,6 @@ class _AboutContent {
     required this.securityBody,
     required this.technologyTitle,
     required this.authorTitle,
-    required this.stageNotice,
   });
 
   final String versionLabel;
@@ -150,7 +144,7 @@ class _AboutContent {
   final String securityBody;
   final String technologyTitle;
   final String authorTitle;
-  final String stageNotice;
+  
 
   static _AboutContent forLanguage(String code) {
     return switch (code) {
@@ -170,7 +164,7 @@ class _AboutContent {
             'Administrative actions are restricted by role.',
         technologyTitle: 'Technology',
         authorTitle: 'Created by',
-        stageNotice: 'Internship project — not an official commercial product.',
+       
       ),
       'ar' => const _AboutContent(
         versionLabel: 'الإصدار',
@@ -188,7 +182,6 @@ class _AboutContent {
             'وتقتصر العمليات الإدارية على الحسابات المخولة.',
         technologyTitle: 'التقنيات',
         authorTitle: 'إعداد',
-        stageNotice: 'مشروع تدريب — ليس منتجاً تجارياً رسمياً.',
       ),
       _ => const _AboutContent(
         versionLabel: 'Version',
@@ -206,9 +199,7 @@ class _AboutContent {
             'Argon2id. Les actions sensibles dépendent du rôle.',
         technologyTitle: 'Technologies',
         authorTitle: 'Réalisé par',
-        stageNotice:
-            'Projet de stage — il ne s’agit pas d’un produit commercial '
-            'officiel.',
+        
       ),
     };
   }
