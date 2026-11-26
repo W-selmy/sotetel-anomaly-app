@@ -34,7 +34,7 @@ Le projet couvre le parcours opérationnel complet :
 
 | Premier administrateur | Code de récupération | Connexion |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/first-admin.jpg" width="240" alt="Création du premier administrateur"> | <img src="docs/screenshots/recovery-code.jpg" width="240" alt="Code de récupération à usage unique"> | <img src="docs/screenshots/login.jpg" width="240" alt="Écran de connexion"> |
+| <img src="./Premier%20lancement.jpg" width="240" alt="Création du premier administrateur"> | <img src="docs/screenshots/recovery-code.jpg" width="240" alt="Code de récupération à usage unique"> | <img src="docs/screenshots/login.jpg" width="240" alt="Écran de connexion"> |
 
 Le premier compte créé sur une installation devient administrateur. Les comptes suivants sont enregistrés comme techniciens en attente d’approbation. Chaque compte reçoit un code de récupération affiché une seule fois ; après utilisation, ce code est renouvelé.
 
