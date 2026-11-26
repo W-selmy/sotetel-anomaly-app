@@ -34,7 +34,7 @@ Le projet couvre le parcours opérationnel complet :
 
 | Premier administrateur | Code de récupération | Connexion |
 |:---:|:---:|:---:|
-| <img src="./Premier%20lancement.jpg" width="240" alt="Création du premier administrateur"> | <img src="docs/screenshots/recovery-code.jpg" width="240" alt="Code de récupération à usage unique"> | <img src="docs/screenshots/login.jpg" width="240" alt="Écran de connexion"> |
+| <img src="./premier%20admin%20cr%C3%A9%C3%A9.jpg" width="240" alt="Création du premier administrateur"> | <img src="./compte%20cr%C3%A9%C3%A9.jpg" width="240" alt="Code de récupération à usage unique"> | <img src="./Premier%20lancement.jpg" width="240" alt="Écran de lancement / connexion"> |
 
 Le premier compte créé sur une installation devient administrateur. Les comptes suivants sont enregistrés comme techniciens en attente d’approbation. Chaque compte reçoit un code de récupération affiché une seule fois ; après utilisation, ce code est renouvelé.
 
@@ -42,24 +42,23 @@ Le premier compte créé sur une installation devient administrateur. Les compte
 
 | Dashboard et activité | Indicateurs locaux | Liste et filtres |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard-activity.jpg" width="240" alt="Dashboard et activité récente"> | <img src="docs/screenshots/dashboard-kpis.jpg" width="240" alt="Indicateurs du dashboard"> | <img src="docs/screenshots/anomalies-list.jpg" width="240" alt="Liste des anomalies et filtres"> |
+| <img src="./tableau%20de%20bord0.jpg" width="240" alt="Dashboard initial"> | <img src="./tableau%20de%20bord.jpg" width="240" alt="Tableau de bord"> | <img src="./ecran%20anomalies.jpg" width="240" alt="Liste des anomalies et filtres"> |
 
 Le dashboard calcule les indicateurs directement depuis SQLite : anomalies actives, priorités hautes, dossiers en traitement, répartition par statut, principales catégories et activité récente. La liste permet une recherche par référence, titre, site ou compte créateur, ainsi qu’un filtrage par statut.
 
 ### Détail, archivage et administration
 
-| Détail et recommandation | Archives | Comptes et préférences |
+| Détail et recommandation | Archives | Comptes et paramètres |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/anomaly-details.jpg" width="240" alt="Détail d’une anomalie et recommandation"> | <img src="docs/screenshots/archives.jpg" width="240" alt="Liste des anomalies archivées"> | <img src="docs/screenshots/settings-accounts.jpg" width="240" alt="Gestion des comptes et paramètres"> |
+| <img src="./D%C3%A9tail%20d'une%20anomalie.jpg" width="240" alt="Détail d’une anomalie et recommandation"> | <img src="./archives.jpg" width="240" alt="Liste des anomalies archivées"> | <img src="./parametre.jpg" width="240" alt="Gestion des comptes et paramètres"> |
 
 Chaque fiche conserve l’auteur, le site, la criticité, la description, la recommandation, la localisation et l’historique des changements. Une anomalie clôturée ne peut plus être modifiée ; un administrateur peut archiver une anomalie résolue ou clôturée. Les paramètres séparent les administrateurs de l’équipe technique et donnent accès aux actions autorisées selon le rôle.
 
 ### Export local
 
 <p align="center">
-  <img src="docs/screenshots/export-json.jpg" width="280" alt="Contenu JSON de la sauvegarde locale">
+  <img src="./data%20extraction.jpg" width="280" alt="Extraction et sauvegarde locale des données">
 </p>
-
 L’export produit un fichier ZIP partageable contenant :
 
 - `smart_anomaly_backup.json` : comptes, anomalies, photos et événements ;
