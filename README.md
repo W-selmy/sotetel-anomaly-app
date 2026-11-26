@@ -42,7 +42,7 @@ Le premier compte créé sur une installation devient administrateur. Les compte
 
 | Dashboard et activité | Indicateurs locaux | Liste et filtres |
 |:---:|:---:|:---:|
-| <img src="./tableau%20de%20bord0.jpg" width="240" alt="Dashboard initial"> | <img src="./tableau%20de%20bord.jpg" width="240" alt="Tableau de bord"> | <img src="./ecran%20anomalies.jpg" width="240" alt="Liste des anomalies et filtres"> |
+| <img src="./tableu%20de%20bord0.jpg" width="240" alt="Dashboard initial"> | <img src="./tableau%20de%20bord.jpg" width="240" alt="Tableau de bord"> | <img src="./ecran%20anomalies.jpg" width="240" alt="Liste des anomalies et filtres"> |
 
 Le dashboard calcule les indicateurs directement depuis SQLite : anomalies actives, priorités hautes, dossiers en traitement, répartition par statut, principales catégories et activité récente. La liste permet une recherche par référence, titre, site ou compte créateur, ainsi qu’un filtrage par statut.
 
